@@ -26,9 +26,20 @@ public:
             }
         }
     }
-
     // TODO 2: free every node, every int it holds, and the adjacency array.
     ~Graph() {
+        if (adj_ != nullptr) {
+            for (int i = 0; i < capacity_; i++) {
+                Node<int>* curr = adj_[i];
+                while (curr != nullptr) {
+                    Node<int>* nextNode = curr->next;
+                    delete curr-> data;
+                    delete curr;
+                    curr = nextNode;
+                }
+            }
+            delete[] adj_;
+        }
     }
 
     // Adds a vertex and returns its number. Returns -1 if the graph is full. GIVEN.
@@ -42,6 +53,16 @@ public:
 
     // TODO 3: is there an edge between a and b?
     bool hasEdge(int a, int b) const {
+        if (a < 0 || a >= numVertices_ || b < 0 || b >= numVertices_) {
+            return false;
+        }
+        Node<int>* curr = adj_[a];
+        while (curr != nullptr) {
+            if (*(curr->data) == b) {
+                return true;
+            }
+            curr = curr->next;
+        }
         return false;
     }
 
