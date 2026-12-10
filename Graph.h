@@ -72,12 +72,33 @@ public:
     //   - Otherwise put b at the FRONT of a's chain, put a at the FRONT of b's chain,
     //     count the edge once, and return true.
     bool addEdge(int a, int b) {
-        return false;
+        if (a < 0 || a >= numVertices_ || b < 0 || b >= numVertices_ || a == b ||hasEdge(a, b)) {
+            return false;
+        }
+        Node<int>* nodeForA = new Node<int>(new int (b));
+        nodeForA->next = adj_[a];
+        adj_[a] = nodeForA;
+
+        Node<int>* nodeForB = new Node<int>(new int (a));
+        nodeForB->next = adj_[b];
+        adj_[b] = nodeForB;
+
+        numEdges_++;
+        return true;
     }
 
     // TODO 5: how many neighbors does v have?
     int degree(int v) const {
-        return 0;
+        if (v < 0 || v >= numVertices_) {
+            return 0;
+        }
+        int count = 0;
+        Node<int>* curr = adj_[v];
+        while (curr != nullptr) {
+            count++;
+            curr = curr->next;
+        }
+        return count;
     }
 
     // The first node in v's chain. Walk it with ->next. GIVEN.
