@@ -89,7 +89,7 @@ Network::~Network() {
 bool Network::load(const std::string& fileName) {
     std::ifstream inFile(fileName);
     if (!inFile.is_open()) {
-        std::cout << "Error: could not open file: " << fileName << "\n";
+        std::cout << "Error: could not open file " << fileName << "\n";
         return false;
     }
     std::string line;
@@ -104,7 +104,7 @@ bool Network::load(const std::string& fileName) {
                 return false;
             }
             if (indexOf(name) != -1) {
-                std::cout << "Error: " << name << "is listed twice.\n";
+                std::cout << "Error: " << name << " is listed twice.\n";
                 return false;
             }
             int v = graph_.addVertex();
@@ -120,12 +120,12 @@ bool Network::load(const std::string& fileName) {
             }
             int u = indexOf(name1);
             if (u == -1) {
-                std::cout << "Error: " << name1 << "is not in the network.\n";
+                std::cout << "Error: " << name1 << " is not in the network.\n";
                 return false;
             }
             int v = indexOf(name2);
             if (v == -1) {
-                std::cout << "Error: " << name2 << "is not in the network.\n";
+                std::cout << "Error: " << name2 << " is not in the network.\n";
                 return false;
             }
             if (u == v || graph_.hasEdge(u, v)) {
@@ -199,7 +199,7 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
         return;
     }
     if (u == v) {
-        std::cout << "That is the same person.";
+        std::cout << "That is the same person." << std::endl;
         return;
     }
 
