@@ -10,7 +10,7 @@
 
 3. BFS or DFS. Why does degrees of separation use BFS and not DFS? Describe a network
    where DFS would print a longer path.
-- degreesOfSeparation uses BFS because BFS explores level-by-level guaranteeing that the first time it reaches that target person it has found a path with the minimum number of edges.
+   - degreesOfSeparation uses BFS because BFS explores level-by-level guaranteeing that the first time it reaches that target person it has found a path with the minimum number of edges. An example  A connects to B, B to C, C to D and A to E, E to D. DFS I believe print A, B, C, D while shorter path is A, E, D
 
 4. Big O. With V people and E friendships, what is the Big O of one call to degreesOfSeparation?
    Your load looks up two names in index for every FRIENDS line. With P people and F friend-
@@ -21,8 +21,8 @@
 5. Double pointers. adj is a Node<int>**. In PA2, choices was a Scene<T>**. What is
    the same about them, and what is different? Why is adj sized to capacity and not to the
    number of friendships?
-- In PA2, choices_ was a Scene<T>** and in PA3 adj_ is a Node<int>**. Which both are allocated arrays of pointers. But choices_ stores pointers to child Scene while adj_ stores pointers to first Node<int>. SO each scene in PA2 allocates a number of choice slots base on numChoices_ While in PA3 adj_ is an array that has one slot for possible vertex in which is sized capacity_.
+- In PA2, choices_ was a Scene<T>** and in PA3 adj_ is a Node<int>**. Both are allocated arrays of pointers. But choices_ stores pointers to child Scene while adj_ stores pointers to first Node<int> in each person's linked list. adj_ is sized to capacity beuace adjacency-list head for each possible vertex. Friendships are store in a linked list so an array does no need one slot for every friendship.
 
 6. Your network. Describe your network in two or three sentences. Run all three questions
    on it. What did the program tell you that you did not expect?
-- My netWork contains fictional students, athletes, and security workers. As instructed its has 15 people, 15 friendships and two separate friend groups. The program showed that Cristito and Luna are four degrees apart it also suggested Draco as a friend for Herry since they both have Hermione and Ron as Friends. Didn't expect to find a four-degree path between Cristito and Luna as they do different activities.
+- My netWork contains fictional students, athletes, and security workers. As instructed its has 15 people, 15 friendships and two separate friend groups. The program showed that Cristito and Luna are four degrees apart it also suggested Draco as a friend for Harry since they both have Hermione and Ron as Friends. Didn't expect to find a four-degree path between Cristito and Luna as they do different activities.

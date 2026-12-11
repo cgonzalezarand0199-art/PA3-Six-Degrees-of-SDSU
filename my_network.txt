@@ -1,5 +1,3 @@
-PERSON Me Replace this file with YOUR network. See Section 10 of the assignment.
-
 PERSON Cristito Captain of the soccer team
 PERSON Hinata Captain of girls soccer team
 PERSON Peter Member of the science club
