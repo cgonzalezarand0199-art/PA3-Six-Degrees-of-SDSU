@@ -198,13 +198,18 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
         std::cout << "Error: " << b << " is not in the network.\n";
         return;
     }
+    if (u == v) {
+        std::cout << "That is the same person.";
+        return;
+    }
+
     int n = graph_.numVertices();
     int* parent = new int[n];
     int* dist = new int[n];
     bfs(u, parent, dist);
 
     if (dist[v] == -1) {
-        std::cout  << a << " and " << b << "are not connected.\n";
+        std::cout  << a << " and " << b << " are not connected.\n";
     } else {
         std::cout << "Degrees of separation: " << dist[v] << "\n";
 
@@ -216,7 +221,7 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
         std::cout << "Path: ";
         for (int i = count - 1; i >= 0; --i) {
             std::cout << people_[path[i]]->getName();
-            if (i > 0) std::cout << "->";
+            if (i > 0) std::cout << " -> ";
         }
         std::cout << "\n";
         delete [] path;
@@ -300,13 +305,13 @@ void Network::friendGroups() const {
             markGroup(i, group, numGroups);
         }
     }
-    std::cout << "Friend Groups: " << numGroups << "\n";
-    for (int g = 1 ; g < numGroups; ++g) {
+    std::cout << "Friend groups: " << numGroups << "\n";
+    for (int g = 1 ; g <= numGroups; ++g) {
         int size = 0;
         for (int i = 0; i < n; ++i) {
             if (group[i] == g) size++;
         }
-        std::cout << "  Group  " << g << "(" << size << "): ";
+        std::cout << "Group " << g << " (" << size << "): ";
         bool first = true;
         for (int i = 0; i < n; ++i) {
             if (group[i] == g) {
